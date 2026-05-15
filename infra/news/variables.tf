@@ -1,5 +1,5 @@
 variable "prefix" {
-  default = "news4321"
+  default = "newsraghu2"
 }
 
 variable "location" {

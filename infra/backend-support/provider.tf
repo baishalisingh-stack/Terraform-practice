@@ -6,9 +6,9 @@ terraform {
     }
   }
   backend "azurerm" {
-    resource_group_name  = "news4321_rg_joi_interview"
-    storage_account_name = "news4321sajoiinterview"
-    container_name       = "news4321terraformcontainerjoiinterview"
+    resource_group_name  = "newsraghu2_rg_joi_interview"
+    storage_account_name = "newsraghu2sajoiinterview"
+    container_name       = "newsraghu2terraformcontainerjoiinterview"
     key                  = "terraform.tfstate"
   }
 }

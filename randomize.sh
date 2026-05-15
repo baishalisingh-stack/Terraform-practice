@@ -14,6 +14,6 @@ function randomize {
     : "${CODE_PREFIX?Required, set it to candidate\'s lastname}"
     echo "${CODE_PREFIX}" | awk '{print tolower($0)}' > interview_id.txt
     INTERVIEW_CODE=$(cat interview_id.txt)
-    >&2 find ./infra -type f -exec sed -i '' -e "s/news4321/news$INTERVIEW_CODE/g" {} \;
+    >&2 find ./infra -type f -exec sed -i '' -e "s/newsraghu2/news$INTERVIEW_CODE/g" {} \;
   fi
 }

@@ -24,21 +24,24 @@ resource "azurerm_public_ip" "public-ip-quotes" {
   name                = "public-ip-quotes"
   resource_group_name = data.azurerm_resource_group.azure-resource.name
   location            = azurerm_virtual_network.virtual-network.location
-  allocation_method   = "Dynamic"
+  allocation_method   = "Static"
+  sku                 = "Standard"
 }
 
 resource "azurerm_public_ip" "public-ip-newsfeed" {
   name                = "public-ip-newsfeed"
   resource_group_name = data.azurerm_resource_group.azure-resource.name
   location            = azurerm_virtual_network.virtual-network.location
-  allocation_method   = "Dynamic"
+  allocation_method   = "Static"
+  sku                 = "Standard"
 }
 
 resource "azurerm_public_ip" "public-ip-frontend" {
   name                = "public-ip-frontend"
   resource_group_name = data.azurerm_resource_group.azure-resource.name
   location            = azurerm_virtual_network.virtual-network.location
-  allocation_method   = "Dynamic"
+  allocation_method   = "Static"
+  sku                 = "Standard"
 }
 
 # Routing table for public subnets
@@ -46,7 +49,7 @@ resource "azurerm_route_table" "route-table" {
   name                          = "route-table"
   location                      = azurerm_virtual_network.virtual-network.location
   resource_group_name           = azurerm_virtual_network.virtual-network.resource_group_name
-  disable_bgp_route_propagation = false
+  bgp_route_propagation_enabled = true
 
   route {
     name           = "route"

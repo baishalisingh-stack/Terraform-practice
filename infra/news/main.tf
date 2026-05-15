@@ -36,7 +36,7 @@ resource "azurerm_linux_virtual_machine" "virtual-machine-quotes" {
   name                = "quotes"
   resource_group_name = data.azurerm_resource_group.azure-resource.name
   location            = var.location
-  size                = "Standard_F2"
+  size                = "Standard_DC1s_v3"
   admin_username      = "adminuser"
   network_interface_ids = [
     data.azurerm_network_interface.network-interface-quotes.id
@@ -59,8 +59,8 @@ resource "azurerm_linux_virtual_machine" "virtual-machine-quotes" {
 
   source_image_reference {
     publisher = "Canonical"
-    offer     = "UbuntuServer"
-    sku       = "18.04-LTS"
+    offer     = "0001-com-ubuntu-server-focal"
+    sku       = "20_04-lts-gen2"
     version   = "latest"
   }
 
@@ -105,7 +105,7 @@ resource "azurerm_linux_virtual_machine" "virtual-machine-newsfeed" {
   name                = "newsfeed"
   resource_group_name = data.azurerm_resource_group.azure-resource.name
   location            = var.location
-  size                = "Standard_F2"
+  size                = "Standard_DC1s_v3"
   admin_username      = "adminuser"
   network_interface_ids = [
     data.azurerm_network_interface.network-interface-newsfeed.id
@@ -128,8 +128,8 @@ resource "azurerm_linux_virtual_machine" "virtual-machine-newsfeed" {
 
   source_image_reference {
     publisher = "Canonical"
-    offer     = "UbuntuServer"
-    sku       = "18.04-LTS"
+    offer     = "0001-com-ubuntu-server-focal"
+    sku       = "20_04-lts-gen2"
     version   = "latest"
   }
 
@@ -174,7 +174,7 @@ resource "azurerm_linux_virtual_machine" "virtual-machine-frontend" {
   name                = "frontend"
   resource_group_name = data.azurerm_resource_group.azure-resource.name
   location            = var.location
-  size                = "Standard_F2"
+  size                = "Standard_DC1s_v3"
   admin_username      = "adminuser"
   network_interface_ids = [
     data.azurerm_network_interface.network-interface-frontend.id
@@ -197,8 +197,8 @@ resource "azurerm_linux_virtual_machine" "virtual-machine-frontend" {
 
   source_image_reference {
     publisher = "Canonical"
-    offer     = "UbuntuServer"
-    sku       = "18.04-LTS"
+    offer     = "0001-com-ubuntu-server-focal"
+    sku       = "20_04-lts-gen2"
     version   = "latest"
   }
 

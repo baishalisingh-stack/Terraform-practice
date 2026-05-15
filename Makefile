@@ -19,7 +19,7 @@ az_login:
 az_account:	
 	az group create --name $(RESOURCE_GROUP_NAME) --location eastus	
 	az storage account create --resource-group $(RESOURCE_GROUP_NAME) --name $(STORAGE_ACCOUNT_NAME) --sku Standard_LRS --encryption-services blob	
-	az storage container create --name $(CONTAINER_NAME) --account-name $(STORAGE_ACCOUNT_NAME)
+	az storage container create --name $(CONTAINER_NAME) --account-name $(STORAGE_ACCOUNT_NAME) --auth-mode login
 
 delete_az_account:
 	az group delete --resource-group $(RESOURCE_GROUP_NAME) -y
